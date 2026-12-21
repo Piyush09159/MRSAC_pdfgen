@@ -2,3 +2,6 @@
 venv
 venv/*
 output/*
+
+# Derived evaluation CSVs containing school IDs/names/coordinates
+/geoai-colocation/eval/

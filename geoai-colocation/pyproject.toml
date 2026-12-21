@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoai-colocation"
+version = "0.1.0"
+description = "GeoAI pipeline: detect nurseries co-located inside school campuses"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "geopandas>=0.14", "shapely>=2.0", "pyproj", "rasterio",
+  "scikit-learn", "xgboost", "rapidfuzz", "joblib", "pyogrio",
+]
+
+[project.optional-dependencies]
+# sam2 publishes itself as "sam-2", so the `sam2 @ url` form fails pip's name check;
+# the bare URL installs it. Install torch first (CPU wheels need an explicit index).
+vision = ["torch>=2.3", "open_clip_torch", "pillow",
+          "sam-2 @ git+https://github.com/facebookresearch/sam2.git"]
+db = ["psycopg[binary]"]
+fetch = ["osmnx>=2.0", "overturemaps"]
+orchestration = ["prefect>=2.19"]
+serve = ["fastapi", "uvicorn[standard]", "httpx"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+geoai-coloc = "geoai_colocation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

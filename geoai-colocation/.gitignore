@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+out*/
+data/
+cache/
+Location_Data/
+*.joblib
+# labels and exported CSVs derive from the confidential point data
+labels*.csv
+*_status.csv
+pair_features.csv
